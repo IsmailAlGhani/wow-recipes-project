@@ -78,6 +78,24 @@ src/
    npm run ios
    ```
 
+## 📦 Build & Release
+
+### Android Bundle & APK Build
+
+The project includes custom scripts for building production-ready Android applications:
+
+1. **Create Android Bundle**
+   ```bash
+   npm run android-bundle
+   ```
+   This command creates the JavaScript bundle and assets for Android release build.
+
+2. **Build Release APK**
+   ```bash
+   npm run build-apk
+   ```
+   This command runs the Android bundle creation and then builds the release APK using Gradle. The generated APK will be located in `android/app/build/outputs/apk/release/`.
+
 ## 🎨 Theme Customization
 
 The theme system is defined in `src/constants/theme.ts`. You can easily customize colors for both light and dark modes by modifying the theme configuration. Components can consume these colors using the theme context.
