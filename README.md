@@ -1,97 +1,97 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# WOM Project - Recipes App
 
-# Getting Started
+A React Native mobile application for a Recipes platform. This project features Firebase Authentication, recipe browsing from an external API, and a dynamic dark/light theme system.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Features
 
-## Step 1: Start Metro
+- **Authentication**: Secure login and registration using Firebase Auth (Email/Password).
+- **Recipe Browser**: Browse a collection of recipes fetched from an external API.
+- **Recipe Details**: Detailed view for each recipe including ingredients, instructions, and nutritional information.
+- **Theme System**: Global dark and light mode support with a toggle in the navigation header.
+- **Modern State Management**: Uses Zustand for authentication and theme states.
+- **Optimized Data Fetching**: Implements a resource-based fetching approach using React's `use` hook and caching.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠️ Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Framework**: [React Native](https://reactnative.dev/) (CLI)
+- **Language**: TypeScript
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Navigation**: [React Navigation 7](https://reactnavigation.org/)
+- **API Client**: Axios
+- **Backend Service**: Firebase (Authentication)
+- **Storage**: AsyncStorage for local data persistence
+- **Browser**: In-App Browser for external links
+- **Styling**: React Native StyleSheet with dynamic theme tokens
 
-```sh
-# Using npm
-npm start
+## 📂 Project Structure
 
-# OR using Yarn
-yarn start
+```text
+src/
+├── api/            # API services, Axios instance, and Firebase config
+├── components/     # Reusable UI components
+├── constants/      # App constants and Theme configurations
+├── context/        # React Context (ThemeProvider)
+├── hooks/          # Custom hooks
+├── navigation/     # Navigation configuration
+├── screens/        # Screen components
+├── store/          # Zustand stores (Auth, Theme)
+├── types/          # TypeScript type definitions
+└── utils/          # Helper functions
 ```
 
-## Step 2: Build and run your app
+## ⚙️ Setup & Installation
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Prerequisites**
+   - Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide.
 
-### Android
+2. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd womRecipes
+   ```
 
-```sh
-# Using npm
-npm run android
+3. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# OR using Yarn
-yarn android
-```
+4. **Configure Firebase**
+   Update `src/api/firebaseConfig.ts` with your Firebase project credentials.
 
-### iOS
+5. **iOS Setup (CocoaPods)**
+   ```bash
+   cd ios
+   bundle install
+   bundle exec pod install
+   cd ..
+   ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+6. **Run the application**
+   ```bash
+   # Start Metro bundler
+   npm start
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+   # Run on Android
+   npm run android
 
-```sh
-bundle install
-```
+   # Run on iOS
+   npm run ios
+   ```
 
-Then, and every time you update your native dependencies, run:
+## 🎨 Theme Customization
 
-```sh
-bundle exec pod install
-```
+The theme system is defined in `src/constants/theme.ts`. You can easily customize colors for both light and dark modes by modifying the theme configuration. Components can consume these colors using the theme context.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## 📱 Development
 
-```sh
-# Using npm
-npm run ios
+- **Metro**: The JavaScript bundler for React Native
+- **Fast Refresh**: Your app will automatically update when you save changes
+- **Hot Reload**: Press `R` twice on Android or `R` on iOS Simulator to reload
 
-# OR using Yarn
-yarn ios
-```
+## 🔧 Troubleshooting
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+If you encounter issues during setup or development, please refer to the [React Native Troubleshooting Guide](https://reactnative.dev/docs/troubleshooting).
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📄 License
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Private Project - All Rights Reserved.
