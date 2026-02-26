@@ -1,45 +1,52 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect, useState } from 'react';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import RootNavigator from './src/navigation/RootNavigator';
+import { initAuthStore } from './src/store/authStore';
+import { LoadingIndicator } from './src/components/Feedback';
+import { ThemeProvider } from './src/context/ThemeContext';
+import { useThemeStore } from './src/store/themeStore';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+function AppContent() {
+  const [isReady, setIsReady] = useState(false);
+  const { mode } = useThemeStore();
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    let unsubscribe: (() => void) | undefined;
+
+    const prepare = async () => {
+      try {
+        unsubscribe = await initAuthStore();
+      } catch (e) {
+        console.warn('Auth initialization error:', e);
+      } finally {
+        setIsReady(true);
+      }
+    };
+
+    prepare();
+
+    return () => {
+      unsubscribe?.();
+    };
+  }, []);
+
+  if (!isReady) {
+    return <LoadingIndicator />;
+  }
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} />
+      <RootNavigator />
     </SafeAreaProvider>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
+export default function App() {
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
